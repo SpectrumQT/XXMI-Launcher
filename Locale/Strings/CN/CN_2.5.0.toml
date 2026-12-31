@@ -65,3 +65,91 @@ loc = """
 
 选择未安装的等级会导致游戏在加载时崩溃。
 """
+
+[tool_bar_mod_manager_button]
+src = "Mod Manager"
+loc = "Mod 管理"
+
+[tool_bar_mod_manager_button_tooltip]
+src = "Manage character mods (currently ZZMI only); press Ctrl+Alt+M or F5 in game to open this panel"
+loc = "管理角色 Mod（当前仅支持 ZZMI）；游戏内按 Ctrl+Alt+M 或 F5 可唤出面板"
+
+[mod_manager_title]
+src = "Character Mod Manager"
+loc = "Mod 管理"
+
+[mod_manager_subtitle]
+src = "Importer: {importer}    Mods path: {mods_path}"
+loc = "当前 Importer：{importer}    Mods 路径：{mods_path}"
+
+[mod_manager_stats]
+src = "{characters} characters / {mods} mods"
+loc = "{characters} 个角色 / {mods} 个 Mod"
+
+[mod_manager_refresh_button]
+src = "Refresh"
+loc = "刷新"
+
+[mod_manager_save_button]
+src = "Save"
+loc = "保存"
+
+[mod_manager_close_button]
+src = "Close"
+loc = "关闭"
+
+[mod_manager_unsupported_importer]
+src = "Character Mod Manager currently supports ZZMI only (current: {importer})."
+loc = "Mod 管理暂仅支持 ZZMI（当前：{importer}）。"
+
+[mod_manager_mods_folder_missing]
+src = "Mods folder not found: {mods_path}"
+loc = "未找到 Mods 文件夹：{mods_path}"
+
+[mod_manager_empty]
+src = "No mods detected in the Mods folder."
+loc = "Mods 文件夹下没有检测到 Mod。"
+
+[mod_manager_unknown_character]
+src = "Unrecognized character"
+loc = "未识别角色"
+
+[mod_manager_search_placeholder]
+src = "Search character / mod..."
+loc = "搜索角色 / Mod..."
+
+[mod_manager_disable_all_button]
+src = "Disable All"
+loc = "全部禁用"
+
+[mod_manager_change_character_button]
+src = "Change"
+loc = "改角色"
+
+[mod_manager_no_matches]
+src = "No matching mods."
+loc = "没有匹配的 Mod。"
+
+[mod_manager_unsaved_close_hint]
+src = "Unsaved changes: click Close again to discard, or Save first."
+loc = "有未保存的更改：再次点击“关闭”将放弃更改，或先点击“保存”。"
+
+[mod_manager_unsaved_refresh_hint]
+src = "Unsaved changes: click Refresh again to discard and reload."
+loc = "有未保存的更改：再次点击“刷新”将放弃更改并重新扫描。"
+
+[mod_manager_save_failed]
+src = "Failed to save mod configuration:\n\n{error}"
+loc = "保存 Mod 配置失败：\n\n{error}"
+
+[mod_manager_mutex_hint]
+src = "Only one mod per character can be enabled; other switches were turned off."
+loc = "同一角色仅允许启用一个 Mod，已自动关闭其它开关。"
+
+[mod_manager_status_saved]
+src = "Saved. Press F10 in game to reload (move away from the character first)."
+loc = "已保存。游戏内按 F10 重新加载生效（建议先切离当前角色）。"
+
+[mod_manager_status_unsaved]
+src = "Unsaved changes"
+loc = "有未保存的更改"

@@ -1,4 +1,5 @@
 import json
+import ctypes
 import logging
 import pyglet
 
@@ -7,6 +8,7 @@ import core.event_manager as Events
 import core.config_manager as Config
 
 from core.locale_manager import L
+from core.utils.global_hotkey import GlobalHotkeyListener
 
 from customtkinter import set_appearance_mode, set_default_color_theme, ScalingTracker, set_widget_scaling, set_window_scaling
 
@@ -49,6 +51,8 @@ class MainWindow(UIMainWindow):
         self.active_theme = None
         self.launcher_frame = None
         self.message_frame = None
+        self.hotkey_listener: GlobalHotkeyListener | None = None
+        self._hotkey_poll_job = None
 
         self.minimal_gui = True
 
@@ -233,6 +237,58 @@ class MainWindow(UIMainWindow):
         Events.Subscribe(Events.Application.Close, self.handle_close)
         Events.Subscribe(Events.GUIEvents.ScaleWindow, self.handle_scale_window)
 
+        self._start_hotkey_listener()
+
+    def _start_hotkey_listener(self):
+        if self.hotkey_listener is not None and self.hotkey_listener.is_running:
+            return
+        self.hotkey_listener = GlobalHotkeyListener()
+        if not self.hotkey_listener.start():
+            self.hotkey_listener = None
+            return
+        self._hotkey_poll_job = self.after(100, self._poll_hotkey)
+
+    def _stop_hotkey_listener(self):
+        if self._hotkey_poll_job is not None:
+            try:
+                self.after_cancel(self._hotkey_poll_job)
+            except Exception:
+                pass
+            self._hotkey_poll_job = None
+        if self.hotkey_listener is not None:
+            self.hotkey_listener.stop()
+            self.hotkey_listener = None
+
+    def _poll_hotkey(self):
+        self._hotkey_poll_job = None
+        listener = self.hotkey_listener
+        if listener is None:
+            return
+        try:
+            if listener.poll():
+                self.handle_mod_manager_hotkey()
+        except Exception:
+            log.exception('Failed to process mod manager hotkey')
+        self._hotkey_poll_job = self.after(100, self._poll_hotkey)
+
+    def handle_mod_manager_hotkey(self):
+        log.debug('Mod manager hotkey triggered')
+        self.restore_window_for_mod_manager()
+        Events.Fire(Events.Application.OpenModManager())
+
+    def restore_window_for_mod_manager(self):
+        try:
+            self.deiconify()
+            hwnd = ctypes.windll.user32.GetParent(self.winfo_id())
+            ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+            self.lift()
+            self.attributes('-topmost', True)
+            self.after(300, lambda: self.attributes('-topmost', False))
+            ctypes.windll.user32.SetForegroundWindow(hwnd)
+            self.focus_force()
+        except Exception:
+            log.exception('Failed to restore launcher window for mod manager')
+
     def handle_scale_window(self, event: Events.Application.ConfigUpdate | None):
         tracker = ScalingTracker
         is_auto = Config.Config.Launcher.window_scale == WindowScale.AUTO
@@ -336,6 +392,7 @@ class MainWindow(UIMainWindow):
         self.after(event.delay, self.close)
 
     def close(self):
+        self._stop_hotkey_listener()
         Events.Fire(Events.Application.Ready())
         log.debug("Stopping GUI...")
         self.hide()

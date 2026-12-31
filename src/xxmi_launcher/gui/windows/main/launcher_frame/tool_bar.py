@@ -7,6 +7,7 @@ import core.config_manager as Config
 import gui.vars as Vars
 
 from core.locale_manager import L
+from core.mod_config import SUPPORTED_IMPORTERS
 
 from gui.classes.containers import UIFrame
 from gui.classes.widgets import UIButton, UIText, UIProgressBar, UILabel, UIImageButton, UIImage
@@ -16,7 +17,7 @@ class ToolBarFrame(UIFrame):
     def __init__(self, master, canvas, **kwargs):
         super().__init__(master=master, canvas=canvas, **kwargs)
 
-        self.set_background_image(width=100, height=191, x=1230, y=595, anchor='se',
+        self.set_background_image(width=100, height=226, x=1230, y=595, anchor='se',
                                   fg_color='#000000', border_color='#000000', border_radius=16, border_width=1,
                                   brightness=1.0, opacity=0.7, dim_opacity=0.0)
 
@@ -33,6 +34,7 @@ class ToolBarFrame(UIFrame):
         self.put(CheckForUpdatesButton(self))
         self.put(CreateShortcutButton(self))
         self.put(OptimizeModsButton(self))
+        self.put(ModManagerButton(self))
         self.put(OpenModsFolderButton(self))
 
         width = max(e.winfo_width() for e in self.elements.values() if isinstance(e, ToolsBarButton)) + 30
@@ -133,7 +135,7 @@ class ToolsBarButton(UIImageButton):
 class RepairXXMIButton(ToolsBarButton):
     def __init__(self, master):
         super().__init__(
-            y=430,
+            y=395,
             button_image_path='button-tool-repair-xxmi.png',
             text='',
             command=lambda: Events.Fire(Events.Application.Update(force=True, reinstall=True, packages=[Config.Launcher.active_importer])),
@@ -152,7 +154,7 @@ class RepairXXMIButton(ToolsBarButton):
 class CheckForUpdatesButton(ToolsBarButton):
     def __init__(self, master):
         super().__init__(
-            y=465,
+            y=430,
             button_image_path='button-tool-check-for-updates.png',
             text=L('tool_bar_check_updates_button', 'Check For Updates'),
             command=lambda: Events.Fire(Events.Application.CheckForUpdates()),
@@ -162,7 +164,7 @@ class CheckForUpdatesButton(ToolsBarButton):
 class CreateShortcutButton(ToolsBarButton):
     def __init__(self, master):
         super().__init__(
-            y=500,
+            y=465,
             button_image_path='button-tool-add-shortcut.png',
             text=L('tool_bar_add_shortcut_button', 'Add Desktop Shortcut'),
             command=lambda: Events.Fire(Events.ModelImporter.CreateShortcut()),
@@ -172,7 +174,7 @@ class CreateShortcutButton(ToolsBarButton):
 class OptimizeModsButton(ToolsBarButton):
     def __init__(self, master):
         super().__init__(
-            y=535,
+            y=500,
             button_image_path='button-tool-optimize-mods.png',
             text=L('tool_bar_optimize_mods_button', 'Optimize Mods'),
             command=lambda: Events.Fire(Events.ModelImporter.OptimizeMods(silent=False, reset_cache=True)),
@@ -184,6 +186,45 @@ class OptimizeModsButton(ToolsBarButton):
         if package_state is None:
             return
         self.set_disabled(not package_state.installed_version)
+
+
+class ModManagerButton(ToolsBarButton):
+    def __init__(self, master):
+        super().__init__(
+            y=535,
+            button_image_path='button-tool-mod-manager.png',
+            text=L('tool_bar_mod_manager_button', 'Mod Manager'),
+            command=self.open_mod_manager,
+            master=master)
+        self.installed = False
+        self.set_tooltip(
+            L('tool_bar_mod_manager_button_tooltip',
+              'Manage character mods (currently ZZMI only); press Ctrl+Alt+M or F5 in game to open this panel'),
+            delay=0.1,
+        )
+        self.subscribe(Events.PackageManager.VersionNotification, self.handle_version_notification)
+        self.subscribe(Events.Application.LoadImporter, self.handle_load_importer)
+        self.update_enabled()
+
+    def open_mod_manager(self):
+        Events.Fire(Events.Application.OpenModManager())
+
+    def update_enabled(self):
+        supported = Config.Launcher.active_importer in SUPPORTED_IMPORTERS
+        self.set_disabled(not (supported and self.installed))
+
+    def handle_version_notification(self, event):
+        package_state = event.package_states.get(Config.Launcher.active_importer, None)
+        self.installed = bool(package_state and package_state.installed_version)
+        self.update_enabled()
+
+    def handle_load_importer(self, event):
+        try:
+            package = Events.Call(Events.PackageManager.GetPackage(package_name=event.importer_id))
+            self.installed = bool(package.installed_version)
+        except Exception:
+            self.installed = False
+        self.update_enabled()
 
 
 class OpenModsFolderButton(ToolsBarButton):

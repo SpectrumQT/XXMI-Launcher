@@ -151,3 +151,11 @@ class ApplicationEvents:
         mode: str = 'NORMAL'
         model_importer: str = ''
         launch_count: int = 0
+
+    @dataclass
+    class OpenModManager:
+        pass
+
+    @dataclass
+    class CloseModManager:
+        save: bool = False

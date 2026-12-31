@@ -16,6 +16,7 @@ from gui.windows.main.launcher_frame.top_bar import TopBarFrame
 from gui.windows.main.launcher_frame.bottom_bar import BottomBarFrame
 from gui.windows.main.launcher_frame.tool_bar import ToolBarFrame
 from gui.windows.settings.settings_frame import SettingsFrame
+from gui.windows.main.mod_manager_frame.mod_manager_frame import ModManagerFrame
 
 
 class LauncherFrame(UIFrame):
@@ -62,6 +63,9 @@ class LauncherFrame(UIFrame):
         # Settings Frame
         self.put(SettingsFrame(self, self.canvas))
 
+        # Mod Manager Frame
+        self.put(ModManagerFrame(self, self.canvas))
+
         # Donate Frame
         self.subscribe(Events.Application.OpenDonationCenter, self.handle_open_donation_center)
 
@@ -88,6 +92,8 @@ class LauncherFrame(UIFrame):
 
         self.subscribe(Events.Application.OpenSettings, self.pause_background_animation)
         self.subscribe(Events.Application.CloseSettings, self.resume_background_animation)
+        self.subscribe(Events.Application.OpenModManager, self.pause_background_animation)
+        self.subscribe(Events.Application.CloseModManager, self.resume_background_animation)
         self.subscribe(Events.GUIEvents.PauseAnimations, self.pause_background_animation)
         self.subscribe(Events.GUIEvents.ResumeAnimations, self.resume_background_animation)
 
@@ -117,6 +123,8 @@ class LauncherFrame(UIFrame):
             reason = "event"
         elif isinstance(event, Events.Application.OpenSettings):
             reason = "settings"
+        elif isinstance(event, Events.Application.OpenModManager):
+            reason = "mod_manager"
         else:
             reason = None
         self.background_image.pause_animation(reason)
@@ -126,6 +134,8 @@ class LauncherFrame(UIFrame):
             reason = "event"
         elif isinstance(event, Events.Application.CloseSettings):
             reason = "settings"
+        elif isinstance(event, Events.Application.CloseModManager):
+            reason = "mod_manager"
         else:
             reason = None
         self.background_image.resume_animation(reason)
