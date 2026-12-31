@@ -507,6 +507,13 @@ class ModelImporterPackage(Package):
 
             ini.set_option('Logging', 'log_level', Config.Active.Migoto.log_level.name.lower())
 
+        # XXMI DLL validates that process name matches [Loader] loader;
+        # this must run after set_default_ini_values('core') so the default XXMI Launcher.exe does not overwrite it.
+        # For source runs (python.exe), sync to the current interpreter name; keep XXMI Launcher.exe for packaged builds.
+        exe_name = Path(sys.executable).name
+        if exe_name.lower().startswith('python'):
+            ini.set_option('Loader', 'loader', exe_name)
+
         if ini.is_modified():
             log.debug(f'Writing d3dx.ini...')
             Paths.App.write_file(ini_path, ini.to_string())
