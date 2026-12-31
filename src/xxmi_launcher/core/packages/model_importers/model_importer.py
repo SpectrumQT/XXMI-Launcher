@@ -25,6 +25,7 @@ from core.package_manager import Package, PackageMetadata
 from core.utils.process_manager import LaunchContext
 
 from core.mod_manager import ModManager
+from core.mod_config import ModConfigManager, SUPPORTED_IMPORTERS
 from core.utils.ini_handler import IniHandler, IniHandlerSettings
 
 log = logging.getLogger(__name__)
@@ -549,6 +550,23 @@ class ModelImporterPackage(Package):
         game_exe_path: Path | None,
     ) -> None:
         pass
+
+    def sync_mod_config(self):
+        importer_id = Config.Launcher.active_importer
+        if importer_id not in SUPPORTED_IMPORTERS:
+            return None
+        importer_path = Config.Active.Importer.importer_path
+        manager = ModConfigManager(
+            importer_id=importer_id,
+            mods_path=importer_path / 'Mods',
+            d3dx_ini_path=importer_path / 'd3dx.ini',
+        )
+        result = manager.sync()
+        # Reset cached ini so following optimize_mods reloads the updated d3dx.ini
+        self.ini = None
+        if result.warnings:
+            log.warning(f'Mod config sync warnings: {"; ".join(result.warnings)}')
+        return result
 
     def optimize_mods(self, event: Events.ModelImporter.OptimizeMods):
         Events.Fire(Events.Application.StatusUpdate(status=L('optimizing_ini_files_in_folder', 'Optimizing INI files in {folder_name} folder...').format(folder_name='Mods')))
