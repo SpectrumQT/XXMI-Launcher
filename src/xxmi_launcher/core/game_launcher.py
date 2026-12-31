@@ -313,6 +313,9 @@ class GameLauncher:
                     xxmi_dll_version=xxmi_dll_version,
                 )
 
+            # Sync character mod configuration to d3dx.ini before optimizing Mods
+            self.model_importer.sync_mod_config()
+
             # Optimize ini files in Mods and ShaderFixes folders
             Events.Fire(Events.ModelImporter.OptimizeMods())
 

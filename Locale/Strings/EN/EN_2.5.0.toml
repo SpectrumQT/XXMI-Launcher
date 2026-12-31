@@ -65,3 +65,91 @@ Make sure that selected tier is **actually installed**.
 
 Selection of non-installed tier will cause the game to crash on loading.
 """
+
+[tool_bar_mod_manager_button]
+src = "Mod Manager"
+loc = "Mod Manager"
+
+[tool_bar_mod_manager_button_tooltip]
+src = "Manage character mods (currently ZZMI only); press Ctrl+Alt+M or F5 in game to open this panel"
+loc = "Manage character mods (currently ZZMI only); press Ctrl+Alt+M or F5 in game to open this panel"
+
+[mod_manager_title]
+src = "Character Mod Manager"
+loc = "Character Mod Manager"
+
+[mod_manager_subtitle]
+src = "Importer: {importer}    Mods path: {mods_path}"
+loc = "Importer: {importer}    Mods path: {mods_path}"
+
+[mod_manager_stats]
+src = "{characters} characters / {mods} mods"
+loc = "{characters} characters / {mods} mods"
+
+[mod_manager_refresh_button]
+src = "Refresh"
+loc = "Refresh"
+
+[mod_manager_save_button]
+src = "Save"
+loc = "Save"
+
+[mod_manager_close_button]
+src = "Close"
+loc = "Close"
+
+[mod_manager_unsupported_importer]
+src = "Character Mod Manager currently supports ZZMI only (current: {importer})."
+loc = "Character Mod Manager currently supports ZZMI only (current: {importer})."
+
+[mod_manager_mods_folder_missing]
+src = "Mods folder not found: {mods_path}"
+loc = "Mods folder not found: {mods_path}"
+
+[mod_manager_empty]
+src = "No mods detected in the Mods folder."
+loc = "No mods detected in the Mods folder."
+
+[mod_manager_unknown_character]
+src = "Unrecognized character"
+loc = "Unrecognized character"
+
+[mod_manager_search_placeholder]
+src = "Search character / mod..."
+loc = "Search character / mod..."
+
+[mod_manager_disable_all_button]
+src = "Disable All"
+loc = "Disable All"
+
+[mod_manager_change_character_button]
+src = "Change"
+loc = "Change"
+
+[mod_manager_no_matches]
+src = "No matching mods."
+loc = "No matching mods."
+
+[mod_manager_unsaved_close_hint]
+src = "Unsaved changes: click Close again to discard, or Save first."
+loc = "Unsaved changes: click Close again to discard, or Save first."
+
+[mod_manager_unsaved_refresh_hint]
+src = "Unsaved changes: click Refresh again to discard and reload."
+loc = "Unsaved changes: click Refresh again to discard and reload."
+
+[mod_manager_save_failed]
+src = "Failed to save mod configuration:\n\n{error}"
+loc = "Failed to save mod configuration:\n\n{error}"
+
+[mod_manager_mutex_hint]
+src = "Only one mod per character can be enabled; other switches were turned off."
+loc = "Only one mod per character can be enabled; other switches were turned off."
+
+[mod_manager_status_saved]
+src = "Saved. Press F10 in game to reload (move away from the character first)."
+loc = "Saved. Press F10 in game to reload (move away from the character first)."
+
+[mod_manager_status_unsaved]
+src = "Unsaved changes"
+loc = "Unsaved changes"

@@ -19,6 +19,7 @@ import core.utils.system_info as system_info
 from core.locale_manager import L
 from core.events.application import ApplicationEvents
 from core.package_manager import PackageManager
+from core.mod_config import SUPPORTED_IMPORTERS
 
 from core.packages.launcher_package import LauncherPackage
 from core.packages.migoto_package import MigotoPackage
@@ -566,6 +567,12 @@ class Application:
             return
         self.is_locked = True
 
+        keep_alive_for_mod_manager = (
+            Config.Launcher.auto_close
+            and not self.args.nogui
+            and Config.Launcher.active_importer in SUPPORTED_IMPORTERS
+        )
+
         Events.Fire(Events.Application.Busy())
 
         try:
@@ -603,15 +610,18 @@ class Application:
             ))
         finally:
             self.is_locked = False
-            if not Config.Launcher.auto_close:
+            if not Config.Launcher.auto_close or keep_alive_for_mod_manager:
                 self.gui.after(100, Events.Fire, Events.Application.Ready())
 
         # Track launch stats
         Config.Active.Importer.launch_count += 1
 
         # Close the launcher or reset its UI state
-        if Config.Launcher.auto_close or self.args.nogui:
+        if self.args.nogui or (Config.Launcher.auto_close and not keep_alive_for_mod_manager):
             Events.Fire(Events.Application.Close(delay=1000))
+        elif keep_alive_for_mod_manager:
+            # Keep the process alive for in-game Mod Manager hotkeys and minimize to taskbar
+            self.gui.after(1000, lambda: Events.Fire(Events.Application.Minimize()))
 
     def wrap_errors(self, callback, *args, **kwargs):
         try:

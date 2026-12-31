@@ -5,6 +5,7 @@
 <p align="center">
   <a href="#features">Features</a> •
   <a href="#installation">Installation</a> •
+  <a href="#mod-manager">Mod Manager</a> •
   <a href="#included-model-importers">Model Importers</a> •
   <a href="#support-this-project">Support This Project</a> •
   <a href="#license">License</a>
@@ -21,6 +22,7 @@
 - **Custom Launch** — Can be configured to start game in almost every possible way via Advanced Settings
 - **Automatic Updates** — Always keeps XXMI instances and itself up-to date
 - **Safe to Use** — Verifies authenticity of XXMI libraries and own downloads
+- **Character Mod Manager (ZZMI)** — Groups mods by character, enforces one enabled mod per character, and syncs load state to `d3dx.ini` without manual folder edits
 
 ![xxmi-launcher](https://github.com/SpectrumQT/XXMI-Launcher/blob/main/public-media/XXMI%20Launcher.jpg)
 
@@ -42,6 +44,17 @@
   4. Create shortcut for `Resources\Bin\XXMI Launcher.exe` for convenience and run it.
   5. On the game selection page of **XXMI Launcher Window** click desired **Game Tile** to add **Model Importer Icon** to the top-left corner.
   6. Click **Model Importer Icon** to open Model Importer page and press **[Install]** button to download and install selected Model Importer.
+
+## Mod Manager
+
+Mod Manager is currently supported for **ZZMI** only.
+
+- Open it from the **Mod Manager** button in the launcher toolbar, or press `F5` / `Ctrl+Alt+M` to bring up the launcher panel while in-game.
+- Mods under `ZZMI/Mods` are grouped by character. Enabling a mod automatically disables other mods for the same character.
+- Use the search box, collapsible character groups, **Change** per mod, and **Disable All** to manage large mod collections.
+- Press **Save** to persist the selection to `Resources/Mod Config/ZZMI.json` and update `ZZMI/d3dx.ini` exclusion rules. Manual renaming is only used as a fallback for problematic mod names.
+- In-game, switch away from the affected character and press `F10` to reload mods.
+- When Auto Close is enabled, the launcher minimizes to the taskbar after game launch so hotkeys remain available. If `F5` is already registered by another application, it is skipped automatically; `Ctrl+Alt+M` is used as an alternative.
 
 ## Included Model Importers
 
